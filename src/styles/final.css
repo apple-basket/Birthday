@@ -1,0 +1,366 @@
+#print {
+  background: #c7cdf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11vw;
+  padding-top: 4svh;
+  perspective: 1300px;
+}
+.print {
+  width: min(37vw, 54svh);
+  transform: rotate(-6deg);
+  background: var(--paper);
+  box-shadow:
+    2px 4px 8px #15205240,
+    12px 32px 45px -14px #15205277;
+}
+#print article {
+  width: 34vw;
+}
+#print h2 {
+  font-size: min(7.3vw, 12svh);
+  margin: 3svh 0 2svh;
+}
+#print article > p:not(.label) {
+  font-size: clamp(16px, min(1.7vw, 3svh), 30px);
+  margin-bottom: 3svh;
+  max-width: 23em;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1.5px solid;
+  padding: 0.8svh 0;
+  font-size: clamp(16px, min(1.8vw, 3svh), 32px);
+}
+.setting .label {
+  width: 21%;
+}
+.setting b {
+  flex: 1;
+  font-weight: 650;
+}
+.setting .step {
+  gap: 0.3em;
+}
+.setting button {
+  border: none;
+  width: clamp(33px, 5.6svh, 60px);
+}
+.setting svg {
+  width: 24px;
+}
+#print .pill {
+  margin-top: 2.8svh;
+}
+#celebration,
+.gift,
+.pull,
+.restart,
+.greeting {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.gift,
+.paper,
+.wrap,
+.tape,
+.fire {
+  position: absolute;
+  inset: 0;
+}
+.gift {
+  background: var(--orange);
+  overflow: hidden;
+}
+.paper {
+  width: max-content;
+  transform: rotate(-12deg) translate(-25%, -17%);
+  font: 400 max(12vw, 20svh)/0.99 var(--display);
+  letter-spacing: -0.02em;
+  color: #ffc6a6;
+}
+.paper div:nth-child(even) {
+  margin-left: -9em;
+}
+.wrap,
+.tape {
+  background: linear-gradient(100deg, #0014a2, #1c40ff 17%, #1233ec 62%, #001ab0);
+  width: 15vmin;
+  left: 50%;
+  translate: -50% 0;
+  box-shadow: 0 5px 10px #21082666;
+}
+.tape {
+  width: 100%;
+  height: 15vmin;
+  top: 50%;
+  translate: 0 -50%;
+  left: 0;
+  background: linear-gradient(176deg, #0c28cb 20%, #305bff 53%, #0317b8);
+}
+.pull {
+  width: 56vmin;
+  position: relative;
+  filter: drop-shadow(0 17px 16px #09073887);
+}
+.pull canvas {
+  transition: transform 0.45s;
+}
+.pull:hover canvas {
+  transform: rotate(12deg) scale(1.12);
+}
+.pull span {
+  position: absolute;
+  top: 86%;
+  left: 52%;
+  width: max-content;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  background: var(--paper);
+  padding: 12px 19px;
+  font-weight: 750;
+  transform: rotate(-13deg);
+  font-size: clamp(17px, 2vw, 29px);
+}
+.fire {
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+.greeting {
+  flex-direction: column;
+  position: relative;
+  text-align: center;
+  width: 72%;
+}
+.greeting h2 {
+  font-size: min(15.5vw, 24svh);
+  line-height: 0.98;
+  margin: 3svh 0 4svh;
+}
+.greeting b {
+  display: block;
+  font-weight: 400;
+}
+.dedication {
+  max-width: 72%;
+  font-size: clamp(18px, min(2vw, 3.3svh), 42px);
+}
+.dedication h3 {
+  font-size: 1.65em;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  overflow-wrap: anywhere;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.restart {
+  position: absolute;
+  bottom: 4svh;
+  gap: 2vw;
+  font-weight: 680;
+  background: var(--paper);
+  border-radius: 50px;
+  padding-left: 18px;
+}
+@media (max-aspect-ratio: 9/10) {
+  #print {
+    flex-direction: column;
+    gap: 3svh;
+    padding-top: 6svh;
+  }
+  .print {
+    width: min(31svh, 60vw);
+    transform: rotate(-4deg);
+  }
+  #print article {
+    width: 88vw;
+  }
+  #print h2 {
+    font-size: 5.8svh;
+    margin: 1.4svh 0;
+  }
+  #print article > p:not(.label) {
+    font-size: clamp(14px, 1.9svh, 20px);
+    margin-bottom: 1.2svh;
+  }
+  .setting {
+    padding: 0;
+    font-size: clamp(16px, 2.2svh, 22px);
+  }
+  .setting button {
+    width: clamp(33px, 4.9svh, 47px);
+  }
+  #print .pill {
+    margin-top: 1.1svh;
+    padding: 7px 16px;
+  }
+  .pull {
+    width: 76vw;
+  }
+  .pull span {
+    left: auto;
+  }
+  .greeting {
+    width: 92%;
+  }
+  .greeting h2 {
+    font-size: 21vw;
+  }
+  .fire {
+    transform: scale(1.2, 0.95);
+  }
+  .restart {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .restart .pill {
+    padding: 10px 15px;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 9/10) {
+  #print article {
+    width: 42vw;
+  }
+  #print article > p:not(.label) {
+    display: none;
+  }
+  .setting {
+    padding: 0;
+  }
+  .setting button {
+    width: 8svh;
+  }
+  #print .pill,
+  .restart .pill {
+    padding: 4px 14px;
+  }
+  .greeting h2 {
+    font-size: 20svh;
+  }
+  .restart {
+    bottom: 2svh;
+  }
+}
+.fire {
+  transform: scale(1.09, 1.05);
+}
+@media (max-aspect-ratio: 9/10) {
+  .fire {
+    transform: scale(1.4, 0.95);
+  }
+}
+#celebration:has(.gift) .paper {
+  mask-image: linear-gradient(180deg, transparent 3%, black 30%);
+}
+.print {
+  position: relative;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.printActions,
+.pens,
+.pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.printActions {
+  gap: 1.6vw;
+  justify-content: flex-start;
+  margin-top: 2.2svh;
+}
+#print .printActions .pill {
+  margin: 0;
+}
+.draw {
+  font-weight: 700;
+  padding: 8px 0;
+  border-bottom: 1px solid;
+}
+.drawing {
+  width: max-content;
+  max-width: 96vw;
+  max-height: 98svh;
+}
+.pad {
+  padding: min(4vw, 22px);
+  flex-direction: column;
+  gap: 14px;
+}
+.pad canvas {
+  width: min(84vw, 54svh);
+  cursor: crosshair;
+  touch-action: none;
+}
+.pens {
+  gap: min(2vw, 14px);
+}
+.pens button[aria-pressed] {
+  width: clamp(26px, 7.3vw, 35px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #15151550;
+}
+.pens button[aria-pressed='true'] {
+  outline: 2px solid #151515;
+  outline-offset: 2px;
+}
+.pens button:disabled {
+  opacity: 0.4;
+}
+.pens .pill {
+  padding: 10px 15px;
+}
+@media (max-aspect-ratio: 9/10) {
+  .printActions {
+    gap: 4vw;
+    font-size: 14px;
+    margin-top: 1.4svh;
+  }
+  #print .printActions .pill {
+    padding: 6px 14px;
+  }
+  .print {
+    width: min(28svh, 60vw);
+  }
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 730px) {
+  #print {
+    padding-top: 7svh;
+    gap: 2svh;
+  }
+  .print {
+    width: 25svh;
+  }
+  #print article > p:not(.label) {
+    display: none;
+  }
+  #print h2 {
+    margin: 1.2svh 0 2svh;
+  }
+  .printActions {
+    font-size: 13px;
+  }
+  #print .printActions .pill {
+    gap: 4px;
+    padding: 5px 11px;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 9/10) {
+  .pad canvas {
+    width: 43svh;
+  }
+  .pad {
+    padding: 10px;
+    gap: 6px;
+  }
+}

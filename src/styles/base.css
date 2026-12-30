@@ -1,0 +1,380 @@
+:root {
+  --paper: #f7f6ef;
+  --ink: #10100f;
+  --blue: #133cff;
+  --orange: #ff501b;
+  --g: 3.55vw;
+  --display: Anton, Impact, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    normal 550 16px/1.25 'DM Sans Variable',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid #ff7130;
+  outline-offset: 4px;
+}
+section {
+  height: 100svh;
+  position: relative;
+  outline: none;
+  overflow: clip;
+}
+svg {
+  display: block;
+}
+header,
+.tools,
+.sound,
+.wave,
+.menu,
+.brand,
+.foot,
+.enter,
+.drag,
+.folio,
+.actions {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: min(3.6svh, 3vw) var(--g);
+  justify-content: space-between;
+  z-index: 9;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+header button {
+  pointer-events: auto;
+  min-height: 44px;
+}
+.brand {
+  gap: 10px;
+}
+.brand strong {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.075em;
+}
+.tools {
+  gap: clamp(25px, 3.3vw, 78px);
+  font-weight: 680;
+  font-size: 16px;
+  letter-spacing: -0.04em;
+}
+.menu,
+.sound {
+  gap: 11px;
+}
+.menu i {
+  display: block;
+  background: currentColor;
+  width: 27px;
+  height: 2px;
+  margin: 6px 0;
+}
+.wave {
+  gap: 2px;
+}
+.wave i {
+  width: 2px;
+  background: currentColor;
+}
+.sound[aria-pressed='true'] i {
+  animation: pulse 0.68s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    transform: scaleY(0.23);
+  }
+}
+.opening {
+  position: relative;
+  overflow: clip;
+  --size: min(54vw, 82svh);
+}
+.title {
+  position: absolute;
+  top: 48.8%;
+  left: var(--g);
+  transform: translateY(-50%);
+  font-size: min(13.85vw, 22.4svh);
+}
+h1 {
+  font: 400 1em/0.935 var(--display);
+  letter-spacing: -0.046em;
+  margin-left: -0.023em;
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-right: 0.04em;
+}
+.line b {
+  display: block;
+  font-weight: 400;
+  width: max-content;
+}
+.seal {
+  position: absolute;
+  width: 0.82em;
+  left: 1.62em;
+  top: 0.053em;
+  transform: rotate(-17deg);
+  z-index: 2;
+}
+.seal svg {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.34, 1.6);
+}
+.seal:hover svg {
+  transform: rotate(27deg) scale(1.09);
+}
+.object {
+  position: absolute;
+  top: 24.9%;
+  left: 74%;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+.object:before {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 66%;
+  height: 9%;
+  bottom: 0;
+  left: 17%;
+  background: radial-gradient(ellipse, #25206645, transparent 69%);
+  filter: blur(10px);
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+.object canvas {
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+.object canvas:active {
+  cursor: grabbing;
+}
+.foot {
+  position: absolute;
+  bottom: min(4.8svh, 4vw);
+  left: var(--g);
+  right: var(--g);
+  justify-content: space-between;
+  font-weight: 680;
+  font-size: clamp(16px, 1.45vw, 26px);
+}
+.enter,
+.drag {
+  gap: 15px;
+}
+.enter span {
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 4.6vw, 80px);
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 100%;
+  transition:
+    transform 0.32s,
+    background 0.32s;
+}
+.enter:hover span {
+  background: var(--blue);
+  transform: rotate(-45deg);
+}
+.folio,
+.drag,
+.label,
+small {
+  font:
+    500 clamp(11px, 0.92vw, 17px)/1.25 'Courier New',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.folio {
+  gap: 12px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.folio i {
+  width: 7vw;
+  height: 1px;
+  background: linear-gradient(to right, currentColor 14%, #10100f55 14%);
+}
+#sculpture {
+  background: #151515;
+}
+.quiet * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-aspect-ratio: 9/10) {
+  header {
+    padding: 2svh 5vw;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .brand strong {
+    font-size: 23px;
+  }
+  .tools {
+    gap: 19px;
+    font-size: 14px;
+  }
+  .menu,
+  .sound {
+    gap: 7px;
+  }
+  .menu i {
+    width: 22px;
+  }
+  .wave {
+    gap: 1px;
+  }
+  :root {
+    --g: 5vw;
+  }
+  .title {
+    top: 12svh;
+    transform: none;
+    font-size: min(22vw, 14svh);
+  }
+  .opening {
+    --size: min(95vw, 48svh);
+  }
+  .opening .object {
+    left: 50%;
+    top: 33%;
+  }
+  .folio {
+    display: none;
+  }
+  .drag {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .drag svg {
+    width: 24px;
+  }
+  .enter {
+    gap: 9px;
+  }
+  .foot {
+    bottom: 3.8svh;
+  }
+}
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+h1 {
+  letter-spacing: -0.025em;
+}
+.seal {
+  left: 1.55em;
+}
+.opening {
+  --size: min(51vw, 79svh);
+}
+.opening .object {
+  --journey: 0;
+  left: calc(73% - 43% * var(--journey));
+  top: calc(24.7% + 50.3% * var(--journey));
+  transform: translate(-50%, -50%) scale(calc(1 - 0.12 * var(--journey)));
+}
+@media (min-aspect-ratio: 17/10) {
+  .title {
+    font-size: 22svh;
+    transform: translateY(-50%) scaleX(min(1.3, calc(100vw / 170svh)));
+    transform-origin: left;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  .opening {
+    --size: min(94vw, 47svh);
+  }
+  .opening .object {
+    left: 50%;
+    top: calc(33% + 33% * var(--journey));
+  }
+  .title {
+    font-size: min(23.5vw, 13svh);
+    top: 11svh;
+  }
+}
+@media (max-aspect-ratio: 9/10) and (min-aspect-ratio: 51/100) {
+  .title {
+    font-size: 11.7svh;
+  }
+  .opening {
+    --size: 43svh;
+  }
+}
+@media (max-width: 359px) {
+  .enter {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .enter span {
+    width: 39px;
+  }
+  .drag svg {
+    width: 18px;
+  }
+  .drag {
+    font-size: 9px;
+  }
+}
+header[data-room='3'],
+header[data-room='5'],
+header[data-room='6'] {
+  mix-blend-mode: normal;
+  color: var(--ink);
+}
